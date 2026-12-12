@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel=""stylesheet
+  href="stylr.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simplex Method Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="brand">SIMPLEX<span>LAB</span></div>
+    <h1>Simplex Method Calculator</h1>
+    <p>Solve linear programming problems step by step using the simplex method.</p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>1. Set up your problem</h2>
+          <p>Maximize Z. All variables are assumed to be non-negative.</p>
+        </div>
+        <button id="exampleBtn" class="button secondary" type="button">Load example</button>
+      </div>
+
+      <div class="field">
+        <label for="variableCount">Number of decision variables</label>
+        <input id="variableCount" type="number" min="1" max="8" value="2">
+      </div>
+      <div class="field">
+        <label for="constraintCount">Number of constraints</label>
+        <input id="constraintCount" type="number" min="1" max="8" value="2">
+      </div>
+      <button id="buildBtn" class="button secondary" type="button">Update input table</button>
+
+      <div class="input-area">
+        <h3>Objective function</h3>
+        <p class="hint">Enter the coefficients of the objective function.</p>
+        <div id="objectiveInputs" class="coefficient-row"></div>
+
+        <h3>Constraints</h3>
+        <p class="hint">This version uses ≤ constraints and non-negative right-hand sides.</p>
+        <div id="constraintInputs"></div>
+      </div>
+
+      <button id="solveBtn" class="button primary" type="button">Calculate simplex</button>
+      <p id="errorMessage" class="error" role="alert"></p>
+    </section>
+
+    <section id="results" class="panel results" hidden>
+      <div class="section-heading">
+        <div>
+          <h2>2. Solution and simplex tables</h2>
+          <p id="statusText">Calculation results</p>
+        </div>
+      </div>
+      <div id="solutionSummary" class="solution-summary"></div>
+      <div id="tableauSteps"></div>
+    </section>
+  </main>
+
+  <footer>SimplexLab · HTML, CSS & JavaScript</footer>
+ 
+  <script src="script.js"></script>>
+</body>
+</html>
